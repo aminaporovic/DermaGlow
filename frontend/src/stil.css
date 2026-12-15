@@ -1,0 +1,22 @@
+/* Izgled dolazi iz Bootstrapa. Ovde su samo boje brenda i nekoliko sitnica. */
+
+:root {
+  --boja: #a8456b;
+  --boja-tamna: #8b3757;
+  --boja-svetla: #f8e9ee;
+  --bs-primary: #a8456b;
+  --bs-primary-rgb: 168, 69, 107;
+  --bs-link-color: #a8456b;
+  --bs-link-color-rgb: 168, 69, 107;
+  --bs-link-hover-color: #8b3757;
+  --bs-link-hover-color-rgb: 139, 55, 87;
+}
+
+body {
+  background-color: #fbf7f8;
+}
+
+.navbar .nav-link.active {
+  color: var(--boja);
+  font-weight: 600;
+}
