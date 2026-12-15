@@ -1,6 +1,9 @@
 import { Link, NavLink } from 'react-router-dom';
+import Dugme from './Dugme';
+import { uloge } from '../podaci';
 
-function Navigacija() {
+// Meni se menja u zavisnosti od toga ko je prijavljen.
+function Navigacija({ korisnik, odjavi }) {
   return (
     <nav className="navbar navbar-expand bg-white border-bottom">
       <div className="container flex-wrap">
@@ -13,6 +16,20 @@ function Navigacija() {
             Početna
           </NavLink>
         </div>
+
+        {korisnik ? (
+          <div className="d-flex align-items-center gap-3">
+            <div className="text-end small lh-sm">
+              <strong>{korisnik.ime}</strong>
+              <div className="text-secondary">{uloge[korisnik.uloga]}</div>
+            </div>
+            <Dugme tekst="Odjava" boja="outline-secondary" malo klik={odjavi} />
+          </div>
+        ) : (
+          <Link to="/prijava" className="btn btn-primary btn-sm">
+            Prijava
+          </Link>
+        )}
       </div>
     </nav>
   );
