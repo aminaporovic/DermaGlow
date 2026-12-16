@@ -9,5 +9,12 @@ const sequelize = new Sequelize(config.database, config.username, config.passwor
 
 const Korisnik = require('./korisnik')(sequelize, DataTypes);
 const Proizvod = require('./proizvod')(sequelize, DataTypes);
+const Recenzija = require('./recenzija')(sequelize, DataTypes);
 
-module.exports = { sequelize, Korisnik, Proizvod };
+// proizvod ima više recenzija, a svaku recenziju je napisao jedan stručnjak
+Proizvod.hasMany(Recenzija, { as: 'recenzije', foreignKey: 'proizvodId' });
+Recenzija.belongsTo(Proizvod, { as: 'proizvod', foreignKey: 'proizvodId' });
+Korisnik.hasMany(Recenzija, { as: 'recenzije', foreignKey: 'strucnjakId' });
+Recenzija.belongsTo(Korisnik, { as: 'strucnjak', foreignKey: 'strucnjakId' });
+
+module.exports = { sequelize, Korisnik, Proizvod, Recenzija };
