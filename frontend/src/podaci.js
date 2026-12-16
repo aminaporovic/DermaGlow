@@ -32,6 +32,18 @@ export const uloge = {
   admin: 'Administrator'
 };
 
+// Pretvara objekat sa nazivima u niz opcija za padajuću listu.
+// Ako je zadata prva opcija, ona ima praznu vrednost (npr. „Sve kategorije“).
+export function opcije(nazivi, prvaOpcija) {
+  const lista = Object.keys(nazivi).map((kljuc) => ({ vrednost: kljuc, naziv: nazivi[kljuc] }));
+
+  if (prvaOpcija) {
+    lista.unshift({ vrednost: '', naziv: prvaOpcija });
+  }
+
+  return lista;
+}
+
 export function formatCene(iznos) {
   return iznos.toLocaleString('sr-RS') + ' RSD';
 }
