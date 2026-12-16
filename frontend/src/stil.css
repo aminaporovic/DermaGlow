@@ -37,3 +37,9 @@ body {
   color: var(--boja);
   font-weight: 600;
 }
+
+/* ilustracije proizvoda su dva puta šire nego što su visoke */
+.kartica-slika {
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+}
