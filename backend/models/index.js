@@ -8,5 +8,6 @@ const sequelize = new Sequelize(config.database, config.username, config.passwor
 });
 
 const Korisnik = require('./korisnik')(sequelize, DataTypes);
+const Proizvod = require('./proizvod')(sequelize, DataTypes);
 
-module.exports = { sequelize, Korisnik };
+module.exports = { sequelize, Korisnik, Proizvod };
