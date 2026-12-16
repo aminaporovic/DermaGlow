@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { posalji } from '../api';
 import { kategorije, tipoviKoze, namene, opcije } from '../podaci';
+import DetaljiProizvoda from '../components/DetaljiProizvoda';
 import KarticaProizvoda from '../components/KarticaProizvoda';
 import Polje from '../components/Polje';
 import Dugme from '../components/Dugme';
@@ -11,13 +12,14 @@ const sortiranja = [
   { vrednost: 'skuplje', naziv: 'Skuplje prvo' }
 ];
 
-function Pocetna() {
+function Pocetna({ korisnik }) {
   const [proizvodi, setProizvodi] = useState([]);
   const [pretraga, setPretraga] = useState('');
   const [kategorija, setKategorija] = useState('');
   const [tipKoze, setTipKoze] = useState('');
   const [namena, setNamena] = useState('');
   const [sortiranje, setSortiranje] = useState('');
+  const [izabranId, setIzabranId] = useState(null);
   const [greska, setGreska] = useState('');
 
   async function ucitajProizvode() {
@@ -68,6 +70,8 @@ function Pocetna() {
     prikazani.sort((a, b) => b.cena - a.cena);
   }
 
+  const izabran = proizvodi.find((p) => p.id === izabranId);
+
   return (
     <div>
       <h1 className="h3">Katalog proizvoda</h1>
@@ -110,10 +114,26 @@ function Pocetna() {
       <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
         {prikazani.map((proizvod) => (
           <div className="col" key={proizvod.id}>
-            <KarticaProizvoda proizvod={proizvod} />
+            <KarticaProizvoda proizvod={proizvod}>
+              <Dugme
+                tekst="Sastav i recenzije"
+                boja="outline-primary"
+                malo
+                klik={() => setIzabranId(proizvod.id)}
+              />
+            </KarticaProizvoda>
           </div>
         ))}
       </div>
+
+      {izabran && (
+        <DetaljiProizvoda
+          proizvod={izabran}
+          korisnik={korisnik}
+          zatvori={() => setIzabranId(null)}
+          posleRecenzije={ucitajProizvode}
+        />
+      )}
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import { kategorije, tipoviKozeProizvoda, namene, formatCene, prosecnaOcena } from '../podaci';
 
-// Kartica jednog proizvoda u katalogu.
-function KarticaProizvoda({ proizvod }) {
+// Kartica jednog proizvoda. Dugmad se prosleđuju između oznaka komponente (children).
+function KarticaProizvoda({ proizvod, children }) {
   const ocena = prosecnaOcena(proizvod.recenzije);
 
   let tekstOcene = 'Stručnjaci još nisu ocenili proizvod';
@@ -26,6 +26,7 @@ function KarticaProizvoda({ proizvod }) {
         </p>
         <p className="small mb-2">{tekstOcene}</p>
         <p className="fw-bold fs-5 mt-auto mb-2">{formatCene(proizvod.cena)}</p>
+        <div className="d-flex flex-wrap gap-2">{children}</div>
       </div>
     </div>
   );

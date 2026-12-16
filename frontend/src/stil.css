@@ -27,6 +27,15 @@ body {
   --bs-btn-disabled-border-color: var(--boja);
 }
 
+.btn-outline-primary {
+  --bs-btn-color: var(--boja);
+  --bs-btn-border-color: var(--boja);
+  --bs-btn-hover-bg: var(--boja);
+  --bs-btn-hover-border-color: var(--boja);
+  --bs-btn-active-bg: var(--boja-tamna);
+  --bs-btn-active-border-color: var(--boja-tamna);
+}
+
 .form-control:focus,
 .form-select:focus {
   border-color: var(--boja);
@@ -42,4 +51,9 @@ body {
 .kartica-slika {
   aspect-ratio: 2 / 1;
   object-fit: cover;
+}
+
+/* zatamnjena pozadina iza prozora sa detaljima proizvoda */
+.pozadina-prozora {
+  background-color: rgba(40, 20, 30, 0.55);
 }

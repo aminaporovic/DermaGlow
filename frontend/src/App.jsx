@@ -34,7 +34,7 @@ function App() {
       <Navigacija korisnik={korisnik} odjavi={odjavi} />
       <main className="container py-4">
         <Routes>
-          <Route path="/" element={<Pocetna />} />
+          <Route path="/" element={<Pocetna korisnik={korisnik} />} />
           <Route path="/prijava" element={<Prijava prijavi={prijavi} />} />
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>

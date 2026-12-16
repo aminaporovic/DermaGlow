@@ -48,6 +48,10 @@ export function formatCene(iznos) {
   return iznos.toLocaleString('sr-RS') + ' RSD';
 }
 
+export function formatDatuma(datum) {
+  return new Date(datum).toLocaleDateString('sr-RS');
+}
+
 // Prosečna ocena stručnjaka sa jednom decimalom. Ako nema recenzija, vraća null.
 export function prosecnaOcena(recenzije) {
   if (recenzije.length === 0) {
