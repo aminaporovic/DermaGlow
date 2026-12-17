@@ -68,6 +68,10 @@ function App() {
     }
   }
 
+  function isprazniKorpu() {
+    setKorpa([]);
+  }
+
   const brojUKorpi = korpa.reduce((zbir, stavka) => zbir + stavka.kolicina, 0);
 
   return (
@@ -81,7 +85,7 @@ function App() {
             path="/korpa"
             element={
               <ZasticenaRuta korisnik={korisnik} uloga="kupac">
-                <Korpa korpa={korpa} promeniKolicinu={promeniKolicinu} />
+                <Korpa korpa={korpa} promeniKolicinu={promeniKolicinu} isprazniKorpu={isprazniKorpu} />
               </ZasticenaRuta>
             }
           />

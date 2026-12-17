@@ -26,6 +26,19 @@ export const namene = {
   crvenilo: 'Crvenilo'
 };
 
+export const statusi = {
+  primljena: 'Primljena',
+  poslata: 'Poslata',
+  isporucena: 'Isporučena'
+};
+
+// Bootstrap boja oznake za svaki status porudžbine
+export const bojeStatusa = {
+  primljena: 'warning',
+  poslata: 'info',
+  isporucena: 'success'
+};
+
 export const uloge = {
   kupac: 'Kupac',
   strucnjak: 'Stručnjak',
