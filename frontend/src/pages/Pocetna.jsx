@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { posalji } from '../api';
 import { kategorije, tipoviKoze, namene, opcije } from '../podaci';
+import Kviz from '../components/Kviz';
 import DetaljiProizvoda from '../components/DetaljiProizvoda';
 import KarticaProizvoda from '../components/KarticaProizvoda';
 import Polje from '../components/Polje';
@@ -75,6 +76,8 @@ function Pocetna({ korisnik, dodajUKorpu }) {
 
   return (
     <div>
+      <Kviz proizvodi={proizvodi} korisnik={korisnik} dodajUKorpu={dodajUKorpu} />
+
       <h1 className="h3">Katalog proizvoda</h1>
 
       <div className="row align-items-end">

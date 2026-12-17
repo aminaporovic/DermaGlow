@@ -1,6 +1,7 @@
 import { kategorije, tipoviKozeProizvoda, namene, formatCene, prosecnaOcena } from '../podaci';
 
-// Kartica jednog proizvoda. Dugmad se prosleđuju između oznaka komponente (children).
+// Kartica jednog proizvoda. Dugmad se prosleđuju između oznaka komponente (children),
+// pa se ista kartica koristi i u katalogu i u kvizu.
 function KarticaProizvoda({ proizvod, children }) {
   const ocena = prosecnaOcena(proizvod.recenzije);
 

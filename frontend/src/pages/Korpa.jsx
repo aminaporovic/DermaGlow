@@ -55,7 +55,7 @@ function Korpa({ korpa, promeniKolicinu, isprazniKorpu }) {
       {poruka && <p className="alert alert-success">{poruka}</p>}
       {greska && <p className="alert alert-danger">{greska}</p>}
 
-      {korpa.length === 0 && <p>Korpa je prazna. Proizvode dodajte iz kataloga.</p>}
+      {korpa.length === 0 && <p>Korpa je prazna. Proizvode dodajte iz kataloga ili preko kviza.</p>}
 
       {korpa.length > 0 && (
         <div className="card shadow-sm mb-4">
