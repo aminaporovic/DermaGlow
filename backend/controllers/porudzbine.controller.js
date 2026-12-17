@@ -50,6 +50,10 @@ async function napraviPorudzbinu(req, res) {
       return res.status(404).json({ poruka: 'Proizvod iz korpe više ne postoji' });
     }
 
+    if (proizvod.zalihe < kolicina) {
+      return res.status(400).json({ poruka: 'Nema dovoljno na zalihama: ' + proizvod.naziv });
+    }
+
     provereneStavke.push({ proizvod, kolicina });
     ukupno += proizvod.cena * kolicina;
   }
@@ -63,6 +67,8 @@ async function napraviPorudzbinu(req, res) {
       kolicina,
       cena: proizvod.cena
     });
+    // poručena količina se skida sa zaliha
+    await proizvod.update({ zalihe: proizvod.zalihe - kolicina });
   }
 
   res.status(201).json(porudzbina);

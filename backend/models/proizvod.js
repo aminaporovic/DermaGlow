@@ -9,7 +9,8 @@ module.exports = (sequelize, DataTypes) => {
       kategorija: { type: DataTypes.STRING, allowNull: false },
       tipKoze: { type: DataTypes.STRING, allowNull: false },
       namena: { type: DataTypes.STRING, allowNull: false },
-      cena: { type: DataTypes.INTEGER, allowNull: false }
+      cena: { type: DataTypes.INTEGER, allowNull: false },
+      zalihe: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 0 }
     },
     { tableName: 'proizvodi' }
   );
