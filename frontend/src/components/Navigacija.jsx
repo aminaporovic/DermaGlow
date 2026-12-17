@@ -3,7 +3,7 @@ import Dugme from './Dugme';
 import { uloge } from '../podaci';
 
 // Meni se menja u zavisnosti od toga ko je prijavljen.
-function Navigacija({ korisnik, odjavi }) {
+function Navigacija({ korisnik, brojUKorpi, odjavi }) {
   return (
     <nav className="navbar navbar-expand bg-white border-bottom">
       <div className="container flex-wrap">
@@ -15,6 +15,11 @@ function Navigacija({ korisnik, odjavi }) {
           <NavLink to="/" end className="nav-link">
             Početna
           </NavLink>
+          {korisnik && korisnik.uloga === 'kupac' && (
+            <NavLink to="/korpa" className="nav-link">
+              Korpa <span className="badge text-bg-primary">{brojUKorpi}</span>
+            </NavLink>
+          )}
         </div>
 
         {korisnik ? (

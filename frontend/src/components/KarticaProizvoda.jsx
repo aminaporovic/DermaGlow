@@ -19,6 +19,9 @@ function KarticaProizvoda({ proizvod, children }) {
       <div className="card-body d-flex flex-column">
         <div className="mb-2">
           <span className="badge text-bg-primary me-1">{kategorije[proizvod.kategorija]}</span>
+          {proizvod.zalihe === 0 && (
+            <span className="badge text-bg-secondary">Nema na zalihama</span>
+          )}
         </div>
         <h3 className="card-title h6">{proizvod.naziv}</h3>
         <p className="text-secondary small mb-1">

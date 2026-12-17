@@ -12,7 +12,7 @@ const sortiranja = [
   { vrednost: 'skuplje', naziv: 'Skuplje prvo' }
 ];
 
-function Pocetna({ korisnik }) {
+function Pocetna({ korisnik, dodajUKorpu }) {
   const [proizvodi, setProizvodi] = useState([]);
   const [pretraga, setPretraga] = useState('');
   const [kategorija, setKategorija] = useState('');
@@ -70,6 +70,7 @@ function Pocetna({ korisnik }) {
     prikazani.sort((a, b) => b.cena - a.cena);
   }
 
+  const jeKupac = korisnik && korisnik.uloga === 'kupac';
   const izabran = proizvodi.find((p) => p.id === izabranId);
 
   return (
@@ -121,6 +122,14 @@ function Pocetna({ korisnik }) {
                 malo
                 klik={() => setIzabranId(proizvod.id)}
               />
+              {jeKupac && (
+                <Dugme
+                  tekst="Dodaj u korpu"
+                  malo
+                  iskljuceno={proizvod.zalihe === 0}
+                  klik={() => dodajUKorpu(proizvod)}
+                />
+              )}
             </KarticaProizvoda>
           </div>
         ))}
