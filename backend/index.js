@@ -4,6 +4,7 @@ const { sequelize } = require('./models');
 
 const authRoutes = require('./routes/auth.routes');
 const proizvodiRoutes = require('./routes/proizvodi.routes');
+const porudzbineRoutes = require('./routes/porudzbine.routes');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -13,6 +14,7 @@ app.use(express.json());
 
 app.use('/api/auth', authRoutes);
 app.use('/api/proizvodi', proizvodiRoutes);
+app.use('/api/porudzbine', porudzbineRoutes);
 
 // zahtev ka adresi koja ne postoji
 app.use((req, res) => {
