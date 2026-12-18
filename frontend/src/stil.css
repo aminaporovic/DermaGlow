@@ -57,6 +57,16 @@ body {
   object-fit: cover;
 }
 
+/* poruka na stranici administracije: uvek na vrhu ekrana, bez obzira na to koliko je stranica pomerena */
+.obavestenje {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1080;
+  width: min(600px, calc(100% - 2rem));
+}
+
 /* zatamnjena pozadina iza prozora sa detaljima proizvoda */
 .pozadina-prozora {
   background-color: rgba(40, 20, 30, 0.55);

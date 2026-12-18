@@ -132,8 +132,21 @@ function Administracija() {
     <div>
       <h1 className="h3">Administracija</h1>
 
-      {poruka && <p className="alert alert-success">{poruka}</p>}
-      {greska && <p className="alert alert-danger">{greska}</p>}
+      {/* poruka stoji na vrhu ekrana, pa se vidi i kad je stranica pomerena nadole */}
+      {(poruka || greska) && (
+        <div className={'alert d-flex gap-3 shadow obavestenje alert-' + (greska ? 'danger' : 'success')}>
+          <span>{greska || poruka}</span>
+          <button
+            type="button"
+            className="btn-close ms-auto"
+            aria-label="Zatvori"
+            onClick={() => {
+              setPoruka('');
+              setGreska('');
+            }}
+          ></button>
+        </div>
+      )}
 
       <div className="card shadow-sm mb-4">
         <div className="card-body">
