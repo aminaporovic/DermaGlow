@@ -8,6 +8,11 @@ const router = express.Router();
 // katalog mogu da vide svi
 router.get('/', proizvodi.sviProizvodi);
 
+// proizvode dodaje, menja i briše samo administrator
+router.post('/', obaveznaPrijava, samoZa('admin'), proizvodi.dodajProizvod);
+router.put('/:id', obaveznaPrijava, samoZa('admin'), proizvodi.izmeniProizvod);
+router.delete('/:id', obaveznaPrijava, samoZa('admin'), proizvodi.obrisiProizvod);
+
 // recenziju proizvoda piše samo stručnjak
 router.post('/:id/recenzije', obaveznaPrijava, samoZa('strucnjak'), recenzije.dodajRecenziju);
 
