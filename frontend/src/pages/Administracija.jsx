@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { posalji } from '../api';
-import { kategorije, tipoviKozeProizvoda, namene, opcije, formatCene } from '../podaci';
+import { kategorije, tipoviKozeProizvoda, namene, statusi, opcije, formatCene, formatDatuma } from '../podaci';
 import Polje from '../components/Polje';
 import Dugme from '../components/Dugme';
 
@@ -15,9 +15,10 @@ const praznaForma = {
   zalihe: ''
 };
 
-// Stranica administratora: upravljanje proizvodima.
+// Stranica administratora: upravljanje proizvodima i statusima porudžbina.
 function Administracija() {
   const [proizvodi, setProizvodi] = useState([]);
+  const [porudzbine, setPorudzbine] = useState([]);
   const [forma, setForma] = useState(praznaForma);
   const [idIzmene, setIdIzmene] = useState(null);
   const [poruka, setPoruka] = useState('');
@@ -26,7 +27,9 @@ function Administracija() {
   async function ucitajPodatke() {
     try {
       const podaciProizvoda = await posalji('/proizvodi');
+      const podaciPorudzbina = await posalji('/porudzbine');
       setProizvodi(podaciProizvoda);
+      setPorudzbine(podaciPorudzbina);
     } catch (err) {
       setGreska(err.message);
     }
@@ -106,6 +109,19 @@ function Administracija() {
     try {
       await posalji('/proizvodi/' + proizvod.id, 'DELETE');
       setPoruka('Proizvod je obrisan.');
+      await ucitajPodatke();
+    } catch (err) {
+      setGreska(err.message);
+    }
+  }
+
+  async function promeniStatus(id, status) {
+    setPoruka('');
+    setGreska('');
+
+    try {
+      await posalji('/porudzbine/' + id, 'PUT', { status });
+      setPoruka('Status porudžbine broj ' + id + ' je promenjen.');
       await ucitajPodatke();
     } catch (err) {
       setGreska(err.message);
@@ -220,6 +236,58 @@ function Administracija() {
                     <td className="text-end text-nowrap">
                       <Dugme tekst="Izmeni" boja="outline-secondary" malo klik={() => zapocniIzmenu(proizvod)} />{' '}
                       <Dugme tekst="Obriši" boja="outline-danger" malo klik={() => obrisiProizvod(proizvod)} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div className="card shadow-sm">
+        <div className="card-body">
+          <h2 className="h5">Porudžbine</h2>
+          <div className="table-responsive">
+            <table className="table table-sm align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Broj</th>
+                  <th>Kupac</th>
+                  <th>Datum</th>
+                  <th>Proizvodi</th>
+                  <th>Adresa</th>
+                  <th className="text-end">Ukupno</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {porudzbine.map((porudzbina) => (
+                  <tr key={porudzbina.id}>
+                    <td>{porudzbina.id}</td>
+                    <td>{porudzbina.kupac.ime}</td>
+                    <td className="text-nowrap">{formatDatuma(porudzbina.createdAt)}</td>
+                    <td>
+                      {porudzbina.stavke.map((stavka) => (
+                        <div key={stavka.id}>
+                          {stavka.proizvod.naziv} &times; {stavka.kolicina}
+                        </div>
+                      ))}
+                    </td>
+                    <td>{porudzbina.adresa}</td>
+                    <td className="text-end text-nowrap">{formatCene(porudzbina.ukupno)}</td>
+                    <td>
+                      <select
+                        className="form-select form-select-sm w-auto"
+                        value={porudzbina.status}
+                        onChange={(e) => promeniStatus(porudzbina.id, e.target.value)}
+                      >
+                        {opcije(statusi).map((opcija) => (
+                          <option key={opcija.vrednost} value={opcija.vrednost}>
+                            {opcija.naziv}
+                          </option>
+                        ))}
+                      </select>
                     </td>
                   </tr>
                 ))}
