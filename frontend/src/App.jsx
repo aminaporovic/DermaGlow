@@ -6,6 +6,7 @@ import ZasticenaRuta from './components/ZasticenaRuta';
 import Pocetna from './pages/Pocetna';
 import Prijava from './pages/Prijava';
 import Korpa from './pages/Korpa';
+import Administracija from './pages/Administracija';
 
 function App() {
   // prijavljeni korisnik i korpa se čitaju iz pregledača, da ostanu i posle osvežavanja stranice
@@ -86,6 +87,14 @@ function App() {
             element={
               <ZasticenaRuta korisnik={korisnik} uloga="kupac">
                 <Korpa korpa={korpa} promeniKolicinu={promeniKolicinu} isprazniKorpu={isprazniKorpu} />
+              </ZasticenaRuta>
+            }
+          />
+          <Route
+            path="/admin"
+            element={
+              <ZasticenaRuta korisnik={korisnik} uloga="admin">
+                <Administracija />
               </ZasticenaRuta>
             }
           />

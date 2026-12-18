@@ -20,6 +20,11 @@ function Navigacija({ korisnik, brojUKorpi, odjavi }) {
               Korpa <span className="badge text-bg-primary">{brojUKorpi}</span>
             </NavLink>
           )}
+          {korisnik && korisnik.uloga === 'admin' && (
+            <NavLink to="/admin" className="nav-link">
+              Administracija
+            </NavLink>
+          )}
         </div>
 
         {korisnik ? (
