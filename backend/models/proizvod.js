@@ -4,7 +4,7 @@ module.exports = (sequelize, DataTypes) => {
     {
       naziv: { type: DataTypes.STRING, allowNull: false },
       opis: { type: DataTypes.STRING },
-      sastav: { type: DataTypes.STRING },
+      sastav: { type: DataTypes.TEXT },
       // kategorija je ujedno korak rutine: ciscenje, tonik, serum, krema ili spf
       kategorija: { type: DataTypes.STRING, allowNull: false },
       tipKoze: { type: DataTypes.STRING, allowNull: false },
