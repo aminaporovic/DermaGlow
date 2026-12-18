@@ -1,5 +1,7 @@
 const { Porudzbina, StavkaPorudzbine, Proizvod, Korisnik } = require('../models');
 
+const STATUSI = ['primljena', 'poslata', 'isporucena'];
+
 // Kupac dobija samo svoje porudžbine, a administrator sve.
 async function listaPorudzbina(req, res) {
   const uslov = {};
@@ -74,4 +76,20 @@ async function napraviPorudzbinu(req, res) {
   res.status(201).json(porudzbina);
 }
 
-module.exports = { listaPorudzbina, napraviPorudzbinu };
+async function promeniStatus(req, res) {
+  const { status } = req.body || {};
+
+  if (!STATUSI.includes(status)) {
+    return res.status(400).json({ poruka: 'Status mora biti primljena, poslata ili isporucena' });
+  }
+
+  const porudzbina = await Porudzbina.findByPk(req.params.id);
+  if (!porudzbina) {
+    return res.status(404).json({ poruka: 'Porudžbina nije pronađena' });
+  }
+
+  await porudzbina.update({ status });
+  res.json(porudzbina);
+}
+
+module.exports = { listaPorudzbina, napraviPorudzbinu, promeniStatus };
